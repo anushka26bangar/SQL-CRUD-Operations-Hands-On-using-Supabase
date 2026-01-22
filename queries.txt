@@ -1,0 +1,42 @@
+CREATE TABLE students (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    age INTEGER CHECK (age > 0),
+    course TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+INSERT INTO students (name, email, age, course)
+VALUES
+('Aarav Sharma', 'aarav.sharma@gmail.com', 21, 'Computer Science'),
+('Neha Verma', 'neha.verma@gmail.com', 19, 'Information Technology'),
+('Rohit Patil', 'rohit.patil@gmail.com', 22, 'Computer Science'),
+('Priya Kulkarni', 'priya.kulkarni@gmail.com', 20, 'Data Science'),
+('Aditya Deshmukh', 'aditya.deshmukh@gmail.com', 23, 'Information Technology'),
+('Sneha Joshi', 'sneha.joshi@gmail.com', 18, 'Computer Science');
+
+SELECT * FROM students;
+
+SELECT * FROM students
+WHERE age > 20;
+
+SELECT name, email FROM students;
+
+SELECT * FROM students
+WHERE course = 'Computer Science';
+
+UPDATE students
+SET age = 22
+WHERE email = 'aarav.sharma@gmail.com';
+
+UPDATE students
+SET course = 'Software Engineering'
+WHERE course = 'Information Technology';
+
+DELETE FROM students
+WHERE id = 2;
+
+DELETE FROM students
+WHERE age < 20;
